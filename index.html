@@ -1,0 +1,414 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Sinu ♥️</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti for Fireworks & Hearts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .romantic-font { font-family: 'Dancing Script', cursive; }
+
+        /* Premium Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            border-radius: 1.5rem;
+        }
+
+        /* Heartbeat Animation for Title */
+        .heartbeat {
+            animation: heartBeatAnim 1.2s infinite ease-in-out;
+            color: #ff0055;
+            text-shadow: 0 0 10px rgba(255, 0, 85, 0.4), 0 0 20px rgba(255, 0, 85, 0.2);
+        }
+
+        @keyframes heartBeatAnim {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* Dancing Text Animation */
+        .dance {
+            display: inline-block;
+            animation: danceAnim 2s infinite ease-in-out;
+        }
+
+        @keyframes danceAnim {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(-3deg); }
+            75% { transform: translateY(5px) rotate(3deg); }
+        }
+
+        /* Floating Background Elements */
+        .floating-emoji {
+            position: fixed;
+            animation: floatUp 10s infinite linear;
+            opacity: 0.5;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Standard Fade-in */
+        .fade-in {
+            animation: fadeInAnim 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInAnim {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Infinite Scroll Container */
+        .scroll-box {
+            max-height: 300px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #ff0055 transparent;
+        }
+        .scroll-box::-webkit-scrollbar { width: 8px; }
+        .scroll-box::-webkit-scrollbar-thumb { background-color: #ff0055; border-radius: 10px; }
+
+        /* Utilities */
+        .hidden-step { display: none; }
+        .z-10-relative { position: relative; z-index: 10; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- Floating Background Hearts -->
+    <div id="bg-elements"></div>
+
+    <!-- Hidden Audio Player -->
+    <!-- Using a gentle royalty-free romantic piano track -->
+    <audio id="bgm" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_82c2b3858c.mp3?filename=romantic-piano-111119.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="max-w-2xl w-full z-10-relative">
+        
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-panel p-8 text-center flex flex-col items-center justify-center min-h-[60vh] fade-in">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Hello Beautiful... 🌸</h1>
+            <p class="text-lg text-gray-700 mb-8">I made a little something for you. Are you ready for an adventure?</p>
+            <button onclick="startAdventure()" class="px-8 py-4 bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold rounded-full text-xl hover:scale-105 transition-transform shadow-lg hover:shadow-pink-500/50">
+                Unlock the Magic ✨
+            </button>
+        </div>
+
+        <!-- LEVEL 1: Secret Reveal -->
+        <div id="level-1" class="glass-panel p-8 text-center hidden-step">
+            <h2 class="text-2xl font-semibold mb-2">Level 1: The Truth</h2>
+            <h1 class="romantic-font text-7xl md:text-8xl heartbeat my-6">Sinu</h1>
+            <p class="text-xl mb-6 font-medium">There is a secret I need to tell you...</p>
+            <button onclick="revealSecret()" class="px-6 py-3 bg-white border-2 border-pink-400 text-pink-500 font-bold rounded-full hover:bg-pink-50 transition-colors shadow-md">
+                Click for the Secret 🤫
+            </button>
+            <div id="secret-text" class="hidden mt-6">
+                <p class="text-2xl font-bold text-rose-600 dance">You are my future wife! 💍🥰</p>
+                <div class="mt-8">
+                    <button onclick="nextLevel('level-2')" class="px-6 py-2 bg-gradient-to-r from-purple-500 to-indigo-500 text-white rounded-full font-bold hover:scale-105 transition-transform shadow-lg">
+                        Go to Level 2 ➡️
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEVEL 2: Funny Challenge -->
+        <div id="level-2" class="glass-panel p-8 text-center hidden-step">
+            <h2 class="text-2xl font-semibold mb-4">Level 2: The Ultimate Test 🕵️‍♀️</h2>
+            <p class="text-xl mb-8">Guess how many times I love you?</p>
+            
+            <div class="flex flex-col gap-4 items-center">
+                <button id="runaway-btn" onmouseover="moveButton()" onclick="wrongAnswer('runaway')" class="w-64 px-6 py-3 bg-gray-100 border border-gray-300 rounded-full font-semibold transition-all duration-200">
+                    A) 100 times 😒
+                </button>
+                <button onclick="wrongAnswer('low')" class="w-64 px-6 py-3 bg-gray-100 border border-gray-300 rounded-full font-semibold hover:bg-red-50">
+                    B) A million times 🤨
+                </button>
+                <button onclick="correctAnswer()" class="w-64 px-6 py-3 bg-gradient-to-r from-pink-400 to-red-500 text-white shadow-lg rounded-full font-bold hover:scale-105 transition-transform">
+                    C) Infinity & Beyond! ♾️♥️
+                </button>
+            </div>
+            <p id="quiz-msg" class="mt-6 text-lg font-bold min-h-[28px] text-rose-600"></p>
+            
+            <div id="level-2-next" class="hidden mt-6">
+                <button onclick="initInfiniteScroll()" class="px-6 py-2 bg-gradient-to-r from-purple-500 to-indigo-500 text-white rounded-full font-bold hover:scale-105 transition-transform shadow-lg">
+                    Unlock Level 3 ➡️
+                </button>
+            </div>
+        </div>
+
+        <!-- LEVEL 3: Infinite Scroll -->
+        <div id="level-3" class="glass-panel p-8 text-center hidden-step">
+            <h2 class="text-2xl font-semibold mb-2">Level 3: The Ocean of Love 🌊</h2>
+            <p class="mb-4 text-gray-700">Scroll down inside the box to see my feelings...</p>
+            
+            <div id="scroll-container" class="scroll-box bg-white/30 rounded-xl p-4 border border-white/40 shadow-inner">
+                <!-- Content generated via JS -->
+            </div>
+
+            <div id="level-3-next" class="mt-6 transition-all duration-500 opacity-50 pointer-events-none">
+                <p class="text-sm text-gray-600 mb-2">Keep scrolling to unlock the final surprise...</p>
+                <button onclick="nextLevel('level-4')" class="px-6 py-2 bg-gradient-to-r from-rose-500 to-pink-600 text-white rounded-full font-bold shadow-lg">
+                    Final Level 🎁
+                </button>
+            </div>
+        </div>
+
+        <!-- LEVEL 4: Romantic Fireworks -->
+        <div id="level-4" class="glass-panel p-8 text-center hidden-step">
+            <h2 class="text-2xl font-semibold mb-6">Level 4: Forever ♾️</h2>
+            <p class="text-xl mb-8">You've reached the end of the game, but just the beginning of us.</p>
+            
+            <button id="proposal-btn" onclick="triggerProposal()" class="px-8 py-5 bg-gradient-to-r from-red-500 via-pink-500 to-rose-500 text-white text-2xl font-bold rounded-full hover:scale-110 transition-transform shadow-[0_0_20px_rgba(255,0,85,0.6)] animate-pulse">
+                Tap for your Surprise 💋
+            </button>
+
+            <div id="proposal-content" class="hidden mt-8 fade-in">
+                <h1 class="romantic-font text-5xl md:text-6xl text-rose-600 mb-4 heartbeat">Sinu, Meri Jaan...</h1>
+                <p class="text-2xl font-bold mb-6">Will you be my wife forever? 💍🫂</p>
+                <p class="text-lg text-gray-800">I promise to annoy you, love you, give you unlimited chocolates 🍫, and make you smile every single day. ♥️</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Background Floating Elements Setup
+        const emojis = ['♥️', '💋', '✨', '🍫', '💍', '🌸'];
+        const bgContainer = document.getElementById('bg-elements');
+        for (let i = 0; i < 15; i++) {
+            let el = document.createElement('div');
+            el.className = 'floating-emoji text-3xl md:text-5xl';
+            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            el.style.animationDelay = (Math.random() * 5) + 's';
+            bgContainer.appendChild(el);
+        }
+
+        // Play BGM and start
+        function startAdventure() {
+            const bgm = document.getElementById('bgm');
+            bgm.volume = 0.4; // Soft background music
+            bgm.play().catch(e => console.log("Audio play blocked, but adventure continues!", e));
+            
+            // Shower some hearts
+            confetti({
+                particleCount: 50,
+                spread: 60,
+                origin: { y: 0.2 },
+                colors: ['#ff0055', '#ff99cc', '#ffffff']
+            });
+
+            switchScreen('start-screen', 'level-1');
+        }
+
+        // Utility to switch screens
+        function switchScreen(hideId, showId) {
+            document.getElementById(hideId).classList.add('hidden-step');
+            const showEl = document.getElementById(showId);
+            showEl.classList.remove('hidden-step');
+            showEl.classList.add('fade-in');
+        }
+
+        function nextLevel(level) {
+            // Hide all levels first
+            ['level-1', 'level-2', 'level-3', 'level-4'].forEach(id => {
+                document.getElementById(id).classList.add('hidden-step');
+            });
+            document.getElementById(level).classList.remove('hidden-step');
+            document.getElementById(level).classList.add('fade-in');
+        }
+
+        // Level 1 logic
+        function revealSecret() {
+            document.getElementById('secret-text').classList.remove('hidden');
+            document.getElementById('secret-text').classList.add('fade-in');
+            // Mini confetti burst
+            confetti({ particleCount: 30, spread: 40, origin: { y: 0.6 } });
+        }
+
+        // Level 2 logic
+        function moveButton() {
+            const btn = document.getElementById('runaway-btn');
+            const x = Math.random() * 100 - 50; // Random X translation
+            const y = Math.random() * 100 - 50; // Random Y translation
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function wrongAnswer(type) {
+            const msg = document.getElementById('quiz-msg');
+            if(type === 'runaway') {
+                msg.innerText = "Hey! You caught it, but it's still wrong! 😂";
+            } else {
+                msg.innerText = "Too low meri jaan! Try again! 🙄";
+            }
+            msg.classList.remove('dance');
+            void msg.offsetWidth; // trigger reflow
+            msg.classList.add('dance');
+        }
+
+        function correctAnswer() {
+            const msg = document.getElementById('quiz-msg');
+            msg.innerText = "Correct! My love for you is INFINITE! 🥰♥️";
+            msg.className = "mt-6 text-lg font-bold min-h-[28px] text-green-600 dance";
+            
+            // Confetti shower
+            var duration = 2 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff0055', '#ff99cc']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff0055', '#ff99cc']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            document.getElementById('level-2-next').classList.remove('hidden');
+            document.getElementById('level-2-next').classList.add('fade-in');
+        }
+
+        // Level 3 logic - Infinite Scroll
+        let scrollCount = 0;
+        function initInfiniteScroll() {
+            nextLevel('level-3');
+            const container = document.getElementById('scroll-container');
+            container.innerHTML = ''; // clear
+            appendLoveLines(15);
+
+            container.addEventListener('scroll', () => {
+                if (container.scrollTop + container.clientHeight >= container.scrollHeight - 50) {
+                    appendLoveLines(5);
+                    scrollCount++;
+                    
+                    // Unlock next level after scrolling a bit
+                    if(scrollCount > 3) {
+                        const nextBtn = document.getElementById('level-3-next');
+                        nextBtn.classList.remove('opacity-50', 'pointer-events-none');
+                        nextBtn.querySelector('p').innerText = "Surprise Unlocked! 👇";
+                        nextBtn.querySelector('p').classList.add('text-pink-600', 'font-bold');
+                    }
+                }
+            });
+        }
+
+        function appendLoveLines(count) {
+            const container = document.getElementById('scroll-container');
+            for(let i=0; i<count; i++) {
+                const p = document.createElement('p');
+                p.className = 'text-lg md:text-xl font-semibold text-rose-500 my-4 dance';
+                p.innerText = "I Love You meri Jaan my Sinu, ummmm ♥️💋🫂";
+                // Add alternating colors for fun
+                if(Math.random() > 0.5) p.classList.replace('text-rose-500', 'text-pink-600');
+                container.appendChild(p);
+            }
+        }
+
+        // Level 4 logic - Fireworks Proposal
+        function triggerProposal() {
+            document.getElementById('proposal-btn').classList.add('hidden');
+            const content = document.getElementById('proposal-content');
+            content.classList.remove('hidden');
+
+            // Epic Fireworks Using canvas-confetti
+            var duration = 15 * 1000; // 15 seconds of fireworks
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: ['#ff0055', '#ff66b2', '#ffd700', '#ffffff']
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#ff0055', '#ff66b2', '#ffd700', '#ffffff']
+                }));
+            }, 250);
+
+            // Add falling chocolates & rings
+            setTimeout(() => {
+                var scalar = 2;
+                var chocolate = confetti.shapeFromText({ text: '🍫', scalar });
+                var ring = confetti.shapeFromText({ text: '💍', scalar });
+                var kiss = confetti.shapeFromText({ text: '💋', scalar });
+                
+                confetti({
+                    particleCount: 40,
+                    scalar: 2,
+                    shapes: [chocolate, ring, kiss],
+                    origin: { y: 0.1 },
+                    spread: 120,
+                    ticks: 200
+                });
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+
+```
